@@ -332,7 +332,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C])
+{
+    int k = 0, l = 0, i;
+
+    while (k < m && l < n)
+    {
+        // Print top row
+        for (i = l; i < n; i++)
+        {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        // Print last column
+        for (i = k; i < m; i++)
+        {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        // Print bottom row
+        if (k < m)
+        {
+            for (i = n - 1; i >= l; i--)
+            {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        // Print first column
+        if (l < n)
+        {
+            for (i = m - 1; i >= k; i--)
+            {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+}
+
+int main()
+{
+    int a[R][C] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Elements in Spiral Order:\n");
+
+    spiralPrint(R, C, a);
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/6ccb08d1-9ca0-431e-b59c-59d3738fca3e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
